@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';"
+    />
+    <title>Welcome to Relay</title>
+    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="onboarding.css" />
+  </head>
+  <body>
+    <div class="ob-shell">
+      <div class="titlebar-drag"></div>
+
+      <!-- Ambient meter on every screen except welcome/done, which carry their
+           own full-size waveform. Sits at the top so it reads as a header. -->
+      <div id="wavestrip" class="wavestrip" aria-hidden="true"></div>
+
+      <div class="ob-body">
+        <!-- 1. Welcome — the voiceprint renders the headline, so the real <h1>
+             ships as screen-reader text only. -->
+        <section class="step is-active" data-step="welcome">
+          <!-- Brand lockup: the mark, full cut, next to the name. Sits above
+               the voiceprint so the first thing on screen says what this is.
+               Gradient runs along the stroke, left to right. -->
+          <div class="ob-brand">
+            <svg class="ob-logo" viewBox="0 0 834 302" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="relay-mark" gradientUnits="userSpaceOnUse" x1="22" y1="0" x2="824" y2="0">
+                  <stop offset="0" stop-color="#eb9c67" />
+                  <stop offset="0.55" stop-color="#e07940" />
+                  <stop offset="1" stop-color="#d24e20" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M22.5 189 H95 C132 189 132 114 169 114 C220 114 220 281 271 281 C328 281 328 21 385 21 C438 21 438 252 491 252 C536.5 252 536.5 163 582 163 H777"
+                stroke="url(#relay-mark)"
+                stroke-width="24"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle cx="777" cy="163" r="46.5" fill="url(#relay-mark)" />
+            </svg>
+            <span class="ob-wordmark">Relay</span>
+          </div>
+          <div id="voiceprint" class="voiceprint"></div>
+          <h1 class="sr-only">Type at the speed of thought</h1>
+          <p class="lede">
+            Press a hotkey anywhere, say what you mean, and Relay drops the text into whatever
+            you're working in.
+          </p>
+          <p class="fineprint">Two permissions to set up. Takes about a minute.</p>
+        </section>
+
+        <!-- 2. Microphone -->
+        <section class="step" data-step="mic">
+          <h1>Let Relay hear you</h1>
+          <p class="lede">
+            macOS will ask for permission. Audio is streamed for transcription only while you're
+            actively dictating — never in the background.
+          </p>
+          <div id="mic-status" class="status-card">
+            <span class="status-dot"></span>
+            <span class="status-text">Not requested yet</span>
+          </div>
+        </section>
+
+        <!-- 3. Accessibility -->
+        <section class="step" data-step="accessibility">
+          <h1>Let it paste for you</h1>
+          <p class="lede">
+            Accessibility permission is what lets Relay put text into the app you're using.
+            Without it, your dictation is copied to the clipboard instead and you paste it yourself.
+          </p>
+          <div id="ax-status" class="status-card">
+            <span class="status-dot"></span>
+            <span class="status-text">Checking…</span>
+          </div>
+          <p id="ax-help" class="fineprint" hidden>
+            Find <b>Relay</b> in the list that opened and switch it on. This screen updates on
+            its own — no restart needed.
+          </p>
+        </section>
+
+        <!-- 4. What's kept -->
+        <section class="step" data-step="privacy">
+          <h1>What stays on this Mac</h1>
+          <p class="lede">
+            Both of these are stored locally and never uploaded. You can change them any time in
+            Settings.
+          </p>
+
+          <label class="choice">
+            <span class="choice-text">
+              <b>Keep my recent dictations</b>
+              <small>
+                The last 25, so you can paste something again. Records the text, the app, and the
+                time.
+              </small>
+            </span>
+            <span class="switch">
+              <input id="opt-history" type="checkbox" checked />
+              <span></span>
+            </span>
+          </label>
+
+          <label class="choice">
+            <span class="choice-text">
+              <b>Learn names I use often</b>
+              <small>
+                Remembers proper nouns and jargon from your dictations so they're spelled
+                consistently.
+              </small>
+            </span>
+            <span class="switch">
+              <input id="opt-glossary" type="checkbox" checked />
+              <span></span>
+            </span>
+          </label>
+        </section>
+
+        <!-- 5. Done -->
+        <section class="step" data-step="done">
+          <div id="wave-hero" class="wave-hero" aria-hidden="true"></div>
+          <h1>You're set</h1>
+          <p class="lede">
+            Press <b id="done-hotkey">⌘⇧Space</b> in any app to start, and again to stop. Relay
+            lives in your menu bar.
+          </p>
+          <p class="fineprint">Press <b>esc</b> while dictating to throw a take away.</p>
+        </section>
+      </div>
+
+      <footer class="ob-foot">
+        <div id="dots" class="dots"></div>
+        <span class="spacer"></span>
+        <button id="skip" class="btn" type="button">Skip</button>
+        <button id="next" class="btn primary" type="button">Get started</button>
+      </footer>
+    </div>
+    <script type="module" src="onboarding.js"></script>
+  </body>
+</html>

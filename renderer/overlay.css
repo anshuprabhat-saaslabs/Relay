@@ -1,0 +1,400 @@
+/* Relay floater.
+   The window is transparent and larger than the pill; --pad is the gutter that
+   holds the drop shadow, since macOS clips anything outside the window rect.
+
+   Palette matches the LiveFlow landing page: warm paper surfaces, terracotta
+   accent (which is also the record colour there), sage as the secondary. */
+
+:root {
+  --pad: 16px;
+  --orb: 56px;
+  --pill-h: 92px;
+
+  /* Terracotta — brand and record are the same hue in this system. */
+  --accent: #c4501e;
+  --accent-soft: #d36a3a;
+  --accent-dark: #8a4a24;
+  --sage: #4a7c6f;
+  --neutral: #8a8f98;
+  --neutral-soft: #c8ccd4;
+
+  /* Light appearance is the default; the dark block below overrides. */
+  --panel: #fffefc;
+  --panel-edge: #e6e8ec;
+  /* Layered contact + ambient, warm-tinted — never a single flat blur. */
+  --panel-shadow: 0 1px 2px rgba(42, 36, 32, 0.05), 0 16px 48px rgba(42, 36, 32, 0.1);
+  --ink: #2a2420;
+  --ink-dim: #5c5f66;
+  --ink-faint: #7a7e86;
+  --wave-idle: #c8c4bc;
+
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Warm dark, so it reads as the same family as the paper stack rather
+       than a generic neutral grey. */
+    --panel: #26221f;
+    --panel-edge: rgba(255, 255, 255, 0.11);
+    --panel-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 48px rgba(0, 0, 0, 0.5);
+    --ink: #faf9f6;
+    --ink-dim: #b3aea6;
+    --ink-faint: #8a8580;
+    --wave-idle: rgba(250, 249, 246, 0.24);
+    /* Terracotta is too dense on a dark ground; the whole ramp lifts together
+       so the orb's highlight stays lighter than its body. */
+    --accent: #e07a45;
+    --accent-soft: #f09a6b;
+    --accent-dark: #a84f24;
+    --sage: #6fa294;
+    /* A pale grey orb would out-shout the record state on a dark ground. */
+    --neutral: #6b7078;
+    --neutral-soft: #9aa0a8;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}
+
+.root {
+  width: 100%;
+  height: 100%;
+  padding: var(--pad);
+  display: flex;
+  align-items: center;
+}
+
+/* Anchor edge: the orb keeps its screen position, the pill unfurls the
+   other way. Main process picks the side and mirrors it here. */
+.root.side-right {
+  justify-content: flex-end;
+}
+.root.side-left {
+  justify-content: flex-start;
+}
+
+/* ── Pill ───────────────────────────────────────────────────────────── */
+
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--pill-h);
+  padding: 0 20px 0 10px;
+  /* Full capsule, as on the landing page. */
+  border-radius: 999px;
+  background: var(--panel);
+  border: 0.5px solid var(--panel-edge);
+  box-shadow: var(--panel-shadow);
+  color: var(--ink);
+  overflow: hidden;
+  transition: width 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    height 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    padding 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 140ms ease;
+}
+
+.root.side-right .pill {
+  flex-direction: row-reverse;
+  padding: 0 10px 0 20px;
+}
+
+/* Dormant collapses the pill to just the orb. */
+.root.mode-dormant .pill {
+  width: var(--orb);
+  height: var(--orb);
+  padding: 0;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  gap: 0;
+}
+
+.root.mode-dormant .wave,
+.root.mode-dormant .body {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── Orb ────────────────────────────────────────────────────────────── */
+
+.orb {
+  position: relative;
+  flex: 0 0 auto;
+  width: var(--orb);
+  height: var(--orb);
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.orb-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, var(--accent-soft) 0%, var(--accent) 55%, var(--accent-dark) 100%);
+  /* Hairline ring + warm ambient, matching the landing page's mic button. */
+  box-shadow: 0 0 0 2px rgba(196, 80, 30, 0.22), 0 10px 24px rgba(42, 36, 32, 0.12);
+  transform-origin: center;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), background 200ms ease,
+    box-shadow 200ms ease;
+}
+
+/* Expanding ping while recording — the one motion that says "live". */
+.orb-ping {
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  border: 1px solid rgba(196, 80, 30, 0.4);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.root.mode-active .orb-ping {
+  animation: ping 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.orb-glyph {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+
+.glyph {
+  width: 22px;
+  height: 22px;
+  display: none;
+}
+
+/* The mark is wide, so it is sized off the orb's width rather than squared
+   like the stop/alert glyphs. 38px inside a 56px circle still clears the
+   chord at the mark's height. */
+.root.mode-dormant .glyph-relay,
+.root.mode-processing .glyph-relay {
+  display: block;
+  width: 38px;
+  height: auto;
+}
+.root.mode-active .glyph-stop {
+  display: block;
+  width: 19px;
+  height: 19px;
+}
+.root.mode-error .glyph-alert {
+  display: block;
+  width: 21px;
+  height: 21px;
+}
+
+.orb:hover .orb-fill {
+  transform: scale(1.05);
+}
+.orb:active .orb-fill {
+  transform: scale(0.96);
+}
+
+.root.mode-dormant .orb-fill {
+  animation: breathe-idle 3.2s ease-in-out infinite;
+}
+
+.root.mode-active .orb-fill {
+  box-shadow: 0 0 0 2px rgba(196, 80, 30, 0.35), 0 12px 32px rgba(196, 80, 30, 0.28);
+  animation: breathe-live 1.4s ease-in-out infinite;
+}
+
+.root.mode-processing .orb-fill {
+  background: radial-gradient(circle at 40% 35%, #6fa294 0%, var(--sage) 55%, #35604f 100%);
+  box-shadow: 0 0 0 2px rgba(74, 124, 111, 0.28), 0 10px 24px rgba(42, 36, 32, 0.12);
+}
+
+/* Errors are a "cannot work right now" state, so the orb goes neutral rather
+   than borrowing the record colour and reading as active. */
+.root.mode-error .orb-fill {
+  background: radial-gradient(circle at 40% 35%, var(--neutral-soft) 0%, var(--neutral) 60%, #4a4e55 100%);
+  box-shadow: 0 0 0 2px rgba(138, 143, 152, 0.24), 0 10px 24px rgba(42, 36, 32, 0.12);
+  animation: none;
+}
+
+.root.mode-processing .orb {
+  pointer-events: none;
+}
+
+/* ── Waveform ───────────────────────────────────────────────────────── */
+
+.wave {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 24px;
+  opacity: 1;
+  transition: opacity 160ms ease;
+}
+
+.wave i {
+  display: block;
+  width: 3px;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--wave-idle);
+  transform: scaleY(0.14);
+  transform-origin: center;
+  /* Driven per-frame from JS; the transition only smooths the decay. */
+  transition: transform 70ms linear, background 200ms ease;
+}
+
+/* Sage while armed, terracotta once audio is actually flowing — same
+   idle/live colour split the landing page uses. */
+.root.mode-active .wave i {
+  background: var(--accent);
+}
+
+/* Only meaningful while audio is flowing — a frozen meter is just noise. */
+.root.mode-error .wave,
+.root.mode-processing .wave {
+  display: none;
+}
+
+/* ── Text ───────────────────────────────────────────────────────────── */
+
+.body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  opacity: 1;
+  transition: opacity 160ms ease;
+}
+
+.meta {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.status {
+  color: var(--ink-dim);
+}
+.root.mode-active .status {
+  color: var(--accent);
+}
+.root.mode-processing .status {
+  color: var(--sage);
+}
+.root.mode-error .status {
+  color: var(--ink-dim);
+}
+
+.target {
+  color: var(--ink-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  letter-spacing: 0.06em;
+}
+
+.latency {
+  margin-left: auto;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.transcript {
+  font-size: 13.5px;
+  line-height: 18px;
+  /* Exactly two lines; longer transcripts scroll rather than resizing the
+     window mid-stream. */
+  height: 36px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  word-break: break-word;
+  color: var(--ink);
+  scrollbar-width: none;
+}
+
+.transcript::-webkit-scrollbar {
+  display: none;
+}
+
+.transcript.is-empty {
+  color: var(--ink-faint);
+}
+
+.pending {
+  color: var(--ink-dim);
+}
+
+/* ── Motion ─────────────────────────────────────────────────────────── */
+
+@keyframes breathe-idle {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes breathe-live {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+/* Respect the system setting — this window is on screen all day, and an
+   infinite animation is both a battery and a vestibular cost. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 1ms !important;
+  }
+}

@@ -1,0 +1,262 @@
+/* First-run onboarding — layered on app.css. */
+
+.ob-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.ob-body {
+  flex: 1 1 auto;
+  display: flex;
+  padding: 8px 44px 0;
+  overflow-y: auto;
+}
+
+.step {
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+  animation: step-in 220ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Centred vertically so short steps don't leave the window looking half
+   empty, but still scrollable if the text ever outgrows the frame. */
+.step.is-active {
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: center;
+  min-height: 0;
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: 640;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.lede {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-dim);
+  max-width: 44ch;
+}
+
+.fineprint {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-faint);
+  max-width: 46ch;
+}
+
+/* Welcome and Done are hero screens, so they centre; the task steps stay
+   left-aligned (they are forms, not posters). */
+.step[data-step='welcome'],
+.step[data-step='done'] {
+  align-items: center;
+  text-align: center;
+}
+
+.step[data-step='welcome'] .lede,
+.step[data-step='welcome'] .fineprint,
+.step[data-step='done'] .lede,
+.step[data-step='done'] .fineprint {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Visually hidden but still announced. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Brand mark ───────────────────────────────────────────────────────── */
+
+/* Deliberately small: the voiceprint below is the hero, and two waves at
+   similar weights read as one confused graphic rather than a mark over an
+   animation. The step's own 14px gap is closed up so the lockup and the
+   headline sit as one unit. */
+.ob-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 0 auto -10px;
+}
+
+.ob-logo {
+  width: 72px;
+  height: auto;
+}
+
+.ob-wordmark {
+  font-size: 19px;
+  font-weight: 620;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+/* ── Voiceprint ───────────────────────────────────────────────────────── */
+
+/* The headline morph. Capped and centred so the type reads as a mark rather
+   than an edge-to-edge banner fighting the body copy. */
+.voiceprint {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  height: 156px;
+  margin: 0 auto 2px;
+}
+
+/* Ambient meter across the top of the secondary screens. */
+.wavestrip {
+  flex: 0 0 auto;
+  height: 68px;
+  margin: 0 44px 6px;
+  opacity: 0.9;
+}
+
+.wavestrip[hidden] {
+  display: none;
+}
+
+/* The closing screen gets the meter at full size instead of a checkmark —
+   the app's own signature, not a generic success glyph. */
+.wave-hero {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  height: 104px;
+  margin: 0 auto 6px;
+}
+
+/* ── Permission status ────────────────────────────────────────────────── */
+
+.status-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--bg-raised);
+  border: 0.5px solid var(--edge-soft);
+  font-size: 13px;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ink-faint);
+  flex: 0 0 auto;
+}
+
+.status-card.is-granted .status-dot {
+  background: var(--ok);
+}
+
+.status-card.is-blocked .status-dot {
+  background: var(--danger);
+}
+
+.status-card.is-waiting .status-dot {
+  background: var(--accent);
+  animation: pulse 1.3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ── Choices ──────────────────────────────────────────────────────────── */
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 14px;
+  border-radius: 10px;
+  background: var(--bg-raised);
+  border: 0.5px solid var(--edge-soft);
+  cursor: pointer;
+}
+
+.choice-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.choice-text b {
+  display: block;
+  font-weight: 550;
+}
+
+.choice-text small {
+  display: block;
+  margin-top: 3px;
+  color: var(--ink-dim);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+/* ── Footer ───────────────────────────────────────────────────────────── */
+
+.ob-foot {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 44px 22px;
+}
+
+.ob-foot .spacer {
+  flex: 1 1 auto;
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--edge);
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.dots i.is-current {
+  background: var(--accent);
+  transform: scale(1.25);
+}
+
+.dots i.is-done {
+  background: var(--accent-hi);
+}

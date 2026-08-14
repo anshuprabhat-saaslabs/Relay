@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self'; connect-src 'self'; media-src 'self' blob:;"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Relay</title>
+    <link rel="stylesheet" href="overlay.css" />
+  </head>
+  <body>
+    <div id="root" class="root mode-dormant side-right" data-mode="dormant">
+      <div id="pill" class="pill">
+        <button
+          id="mic-btn"
+          class="orb"
+          type="button"
+          title="Click to dictate · drag to move"
+          aria-label="Start dictation"
+        >
+          <span class="orb-ping"></span>
+          <span class="orb-fill"></span>
+          <span class="orb-glyph">
+            <!-- The Relay mark. Compact cut: the lead-in and lead-out flats are
+                 trimmed and the stroke is optically thickened, because the full
+                 logo's 2.8:1 ratio collapses to a hairline inside a 56px orb. -->
+            <svg class="glyph glyph-relay" viewBox="0 0 644 302" fill="none" aria-hidden="true">
+              <path
+                d="M16 189 H36 C73 189 73 114 110 114 C161 114 161 281 212 281 C269 281 269 21 326 21 C379 21 379 252 432 252 C477.5 252 477.5 163 523 163 H593"
+                stroke="currentColor"
+                stroke-width="32"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle cx="593" cy="163" r="46.5" fill="currentColor" />
+            </svg>
+            <svg class="glyph glyph-stop" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="7" y="7" width="10" height="10" rx="2.5" fill="currentColor" />
+            </svg>
+            <svg class="glyph glyph-alert" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M12 2 1 21h22L12 2zm1 14h-2v2h2v-2zm0-7h-2v5h2V9z"
+              />
+            </svg>
+          </span>
+        </button>
+
+        <!-- 7 bars, scaled by rAF from the live mic level. -->
+        <div id="wave" class="wave" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+
+        <div class="body">
+          <div class="meta">
+            <span id="status" class="status">Ready</span>
+            <span id="target" class="target"></span>
+          </div>
+          <div
+            id="transcript"
+            class="transcript"
+            role="status"
+            aria-live="polite"
+            aria-atomic="false"
+          >
+            <span id="committed" class="committed"></span
+            ><span id="pending" class="pending"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="overlay.js"></script>
+  </body>
+</html>

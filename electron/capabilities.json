@@ -1,0 +1,30 @@
+{
+  "stt": {
+    "provider": "pyai-hear",
+    "model": "pyai-hear",
+    "restBaseUrl": "https://api.pyai.com/v1",
+    "streamUrl": "wss://api.pyai.com/v1/audio/transcriptions/stream",
+    "protocol": "pyai-hear-v1",
+    "language": "en",
+    "sampleRate": 16000,
+    "encoding": "pcm16",
+    "endpointingMs": 400,
+    "interimResults": true
+  },
+  "cleanup": {
+    "provider": "local",
+    "model": "local-tone",
+    "optionalLiveModel": "pyai-nfuse"
+  },
+  "paste": {
+    "provider": "macos-accessibility",
+    "maxRetries": 2
+  },
+  "budgets": {
+    "maxUtteranceMs": 120000,
+    "maxReconnects": 2,
+    "maxSilentRemints": 3,
+    "firstPartialWarnMs": 250,
+    "firstPartialTargetMs": 205
+  }
+}

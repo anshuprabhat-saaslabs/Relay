@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';"
+    />
+    <title>Relay Settings</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <nav class="sidebar">
+        <div class="titlebar-drag"></div>
+        <div class="nav" role="tablist">
+          <button role="tab" data-pane="general" aria-selected="true">General</button>
+          <button role="tab" data-pane="dictation" aria-selected="false">Dictation</button>
+          <button role="tab" data-pane="text" aria-selected="false">Text</button>
+          <button role="tab" data-pane="privacy" aria-selected="false">Privacy</button>
+        </div>
+      </nav>
+
+      <main class="panes">
+        <div class="titlebar-drag"></div>
+        <div class="pane-scroll">
+          <!-- General ------------------------------------------------ -->
+          <section class="pane is-active" data-pane="general">
+            <div class="group">
+              <h2>Shortcut</h2>
+              <div class="row">
+                <div class="label">
+                  <b>Dictation hotkey</b>
+                  <small>Press the keys you want. Works from any app.</small>
+                </div>
+                <div class="control">
+                  <button id="recorder" class="recorder" type="button">⌘⇧Space</button>
+                </div>
+              </div>
+              <p id="hotkey-note" class="note"></p>
+            </div>
+
+            <div class="group">
+              <h2>Startup</h2>
+              <div class="row">
+                <div class="label"><b>Open Relay at login</b></div>
+                <label class="switch control">
+                  <input type="checkbox" data-setting="launchAtLogin" />
+                  <span></span>
+                </label>
+              </div>
+              <div class="row">
+                <div class="label">
+                  <b>Show the floating mic</b>
+                  <small>Hide it to work from the hotkey and menu bar only.</small>
+                </div>
+                <label class="switch control">
+                  <input type="checkbox" data-setting="overlay.showFloater" />
+                  <span></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="group">
+              <h2>Permissions</h2>
+              <div class="row">
+                <div class="label">
+                  <b>Microphone</b>
+                  <small id="mic-state">Checking…</small>
+                </div>
+                <div class="control">
+                  <button id="mic-grant" class="btn" type="button" hidden>Allow…</button>
+                </div>
+              </div>
+              <div class="row">
+                <div class="label">
+                  <b>Accessibility</b>
+                  <small id="ax-state">Checking…</small>
+                </div>
+                <div class="control">
+                  <button id="ax-grant" class="btn" type="button" hidden>Open Settings…</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Dictation ---------------------------------------------- -->
+          <section class="pane" data-pane="dictation">
+            <div class="group">
+              <h2>Input</h2>
+              <div class="row">
+                <div class="label"><b>Microphone</b></div>
+                <select id="device" class="control" data-setting="audio.inputDeviceId">
+                  <option value="">System default</option>
+                </select>
+              </div>
+              <div class="row">
+                <div class="label">
+                  <b>Keep the mic ready</b>
+                  <small>
+                    Starts the next dictation instantly. macOS shows the orange recording dot for
+                    this long after you stop.
+                  </small>
+                </div>
+                <select id="keepwarm" class="control" data-setting="audio.keepWarmMs">
+                  <option value="0">Release immediately</option>
+                  <option value="20000">For 20 seconds</option>
+                  <option value="60000">For 1 minute</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="group">
+              <h2>When you finish speaking</h2>
+              <div class="row">
+                <div class="label">
+                  <b>Polish with AI</b>
+                  <small>
+                    Restructures the transcript with Groq in the tone set for the app you're
+                    dictating into. Off uses fast local cleanup only.
+                  </small>
+                </div>
+                <label class="switch control">
+                  <input type="checkbox" data-setting="cleanup.useGroq" />
+                  <span></span>
+                </label>
+              </div>
+              <div class="row">
+                <div class="label">
+                  <b>Emojis in casual mode</b>
+                  <small>Let AI add the odd emoji to casual messages. Never used in email or command.</small>
+                </div>
+                <label class="switch control">
+                  <input type="checkbox" data-setting="cleanup.emojiInCasual" />
+                  <span></span>
+                </label>
+              </div>
+              <div class="row">
+                <div class="label">
+                  <b>Your name</b>
+                  <small>Signed after “Best,” at the end of emails. Leave blank for none.</small>
+                </div>
+                <input
+                  type="text"
+                  class="control"
+                  data-setting="identity.name"
+                  placeholder="e.g. Anshu"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="row">
+                <div class="label">
+                  <b>Deliver the text by</b>
+                  <small id="paste-hint"></small>
+                </div>
+                <select id="paste-mode" class="control" data-setting="paste.mode">
+                  <option value="auto">Pasting into the app</option>
+                  <option value="copy">Copying to the clipboard</option>
+                </select>
+              </div>
+              <div class="row">
+                <div class="label">
+                  <b>Restore my previous clipboard</b>
+                  <small>Puts back whatever you had copied, shortly after pasting.</small>
+                </div>
+                <label class="switch control">
+                  <input type="checkbox" data-setting="paste.restoreClipboard" />
+                  <span></span>
+                </label>
+              </div>
+              <div class="row">
+                <div class="label"><b>Play a sound on start and stop</b></div>
+                <label class="switch control">
+                  <input type="checkbox" data-setting="sounds.enabled" />
+                  <span></span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- Text --------------------------------------------------- -->
+          <section class="pane" data-pane="text">
+            <div class="group">
+              <h2>Format by app</h2>
+              <div class="row stack">
+                <div class="label">
+                  <small>
+                    When the app you're dictating into contains this text, format the result that
+                    way — an email gets email structure, chat apps stay casual, and so on. The first
+                    match wins, so order matters.
+                  </small>
+                </div>
+                <div id="tone-list" class="list"></div>
+                <div>
+                  <button id="tone-add" class="btn" type="button">Add rule</button>
+                  <button id="tone-reset" class="btn" type="button">Restore defaults</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="group">
+              <h2>Vocabulary</h2>
+              <div class="row">
+                <div class="label">
+                  <b>Learn names and jargon as I speak</b>
+                  <small>
+                    Saves proper nouns from your dictations to this Mac so they're spelled
+                    consistently.
+                  </small>
+                </div>
+                <label class="switch control">
+                  <input type="checkbox" data-setting="glossary.autoLearn" />
+                  <span></span>
+                </label>
+              </div>
+              <div class="row stack">
+                <div class="label">
+                  <small>
+                    When you say the word on the left, it's written as the word on the right — handy
+                    for names, jargon, and acronyms.
+                  </small>
+                </div>
+                <div id="glossary-list" class="list"></div>
+                <div>
+                  <button id="glossary-add" class="btn" type="button">Add term</button>
+                  <button id="glossary-clear" class="btn danger" type="button">Remove all</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Privacy ------------------------------------------------ -->
+          <section class="pane" data-pane="privacy">
+            <div class="group">
+              <h2>On this Mac</h2>
+              <div class="row">
+                <div class="label">
+                  <b>Keep recent dictations</b>
+                  <small>
+                    Stores the text, the app you dictated into, and the time — so you can paste
+                    something again. Never leaves this Mac.
+                  </small>
+                </div>
+                <label class="switch control">
+                  <input type="checkbox" data-setting="history.enabled" />
+                  <span></span>
+                </label>
+              </div>
+              <div class="row">
+                <div class="label"><b>How many to keep</b></div>
+                <select id="history-max" class="control" data-setting="history.maxEntries">
+                  <option value="10">10</option>
+                  <option value="25">25</option>
+                  <option value="50">50</option>
+                </select>
+              </div>
+              <div class="row">
+                <div class="label">
+                  <b>Review and correct dictations</b>
+                  <small>
+                    Open your recent dictations to fix a misheard name. Corrections you confirm are
+                    remembered, so the same name comes out right next time.
+                  </small>
+                </div>
+                <div class="control">
+                  <button id="open-history" class="btn primary" type="button">
+                    Open dictations
+                  </button>
+                </div>
+              </div>
+              <div class="row">
+                <div class="label">
+                  <b>Delete saved data</b>
+                  <small>Removes dictation history, learned vocabulary, and usage logs.</small>
+                </div>
+                <div class="control">
+                  <button id="clear-history" class="btn" type="button">Clear history</button>
+                  <button id="clear-all" class="btn danger" type="button">Clear everything</button>
+                </div>
+              </div>
+              <p id="privacy-note" class="note"></p>
+            </div>
+
+            <div class="group">
+              <h2>What leaves this Mac</h2>
+              <div class="row">
+                <div class="label">
+                  <small>
+                    While you dictate, audio is streamed to PyAI for transcription and the text
+                    comes back. Nothing is sent when you aren't dictating. Your history and
+                    vocabulary stay local.
+                  </small>
+                </div>
+              </div>
+            </div>
+
+            <div class="group">
+              <h2>Advanced</h2>
+              <div class="row">
+                <div class="label">
+                  <b>Show diagnostics in the menu bar</b>
+                  <small>Credentials, model, and last-run details.</small>
+                </div>
+                <label class="switch control">
+                  <input type="checkbox" data-setting="advanced.showDiagnostics" />
+                  <span></span>
+                </label>
+              </div>
+              <div class="row">
+                <div class="label"><b>Reset all settings</b></div>
+                <div class="control">
+                  <button id="reset-settings" class="btn danger" type="button">Reset…</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="prefs.js"></script>
+  </body>
+</html>

@@ -1,0 +1,87 @@
+{
+  "name": "relay",
+  "version": "0.2.0",
+  "description": "Relay — macOS speech-to-text floater with app-aware tone",
+  "main": "electron/main.js",
+  "private": true,
+  "author": "SaaS Labs",
+  "license": "MIT",
+  "scripts": {
+    "start": "ELECTRON_RUN_AS_NODE= electron .",
+    "dev": "ELECTRON_RUN_AS_NODE= electron . --enable-logging",
+    "icon": "ELECTRON_RUN_AS_NODE= electron scripts/make-icon.js",
+    "pack": "electron-builder --mac dir",
+    "dist": "bash scripts/make-dmg.sh",
+    "dist:zip": "electron-builder --mac zip"
+  },
+  "build": {
+    "appId": "com.saaslabs.relay",
+    "productName": "Relay",
+    "copyright": "Copyright © 2026 SaaS Labs",
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.icns",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "identity": null,
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Relay uses the microphone to turn your speech into text while you dictate.",
+        "NSAppleEventsUsageDescription": "Relay uses AppleEvents to find the app you're typing into and paste your dictated text there.",
+        "LSMinimumSystemVersion": "11.0"
+      },
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist"
+    },
+    "dmg": {
+      "title": "Relay ${version}",
+      "icon": "build/icon.icns",
+      "window": {
+        "width": 540,
+        "height": 380
+      },
+      "contents": [
+        {
+          "x": 150,
+          "y": 200,
+          "type": "file"
+        },
+        {
+          "x": 390,
+          "y": 200,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "files": [
+      "electron/**/*",
+      "renderer/**/*",
+      "samples/**/*",
+      "package.json",
+      "LICENSE",
+      "!**/*.map"
+    ],
+    "extraResources": [],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    }
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "ws": "^8.21.3"
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8"
+  }
+}

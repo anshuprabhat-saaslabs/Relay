@@ -1,0 +1,40 @@
+Installing Relay
+====================
+
+Easiest — one click:
+
+  1. Double-click  "Install Relay.command"
+  2. If macOS blocks it: right-click it -> Open -> Open
+     (allow Terminal if it asks)
+  3. Wait for the "installed" message. Done — Relay is in Applications.
+
+Then eject this disk (drag it to the Trash / click the eject arrow in Finder)
+and finish setup in the app.
+
+
+Why the one-click installer?
+----------------------------
+Anything downloaded from the web gets a macOS "quarantine" flag. Because this
+build is not yet signed by Apple, dragging the app to Applications and opening
+it yourself triggers Gatekeeper — often as:
+
+    "Relay is damaged and can't be opened."
+
+That's the quarantine flag, not a broken file. The installer copies the app to
+Applications and clears that flag for you.
+
+
+Prefer to do it by hand?
+------------------------
+  1. Drag Relay.app to Applications
+  2. Open Terminal and run:
+
+       xattr -dr com.apple.quarantine "/Applications/Relay.app"
+       open "/Applications/Relay.app"
+
+
+Note
+----
+Don't use this on a work Mac managed by security software (e.g. Cortex XDR) —
+it may be blocked. A signed, notarised build installs by plain double-click
+with none of this.

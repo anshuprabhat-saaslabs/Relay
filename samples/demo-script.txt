@@ -1,0 +1,8 @@
+Demo script (say this into Slack with Relay running)
+
+Hey team, um, quick update on the PyAI hackathon. We're shipping Relay —
+a Wispr-style dictation bar on Hear streaming. You should see words land in
+Slack while I'm still talking. It strips filler, adds punctuation, and keeps
+SaaS Labs jargon like JustCall looking right.
+
+Kill criteria: first partial under ~200ms, finals paste before you release the hotkey.

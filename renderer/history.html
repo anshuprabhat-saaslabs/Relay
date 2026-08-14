@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';"
+    />
+    <title>Recent Dictations</title>
+    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="history.css" />
+  </head>
+  <body>
+    <div class="history-shell">
+      <header class="history-head">
+        <div class="titlebar-drag"></div>
+        <div class="search-row">
+          <input
+            id="search"
+            type="text"
+            placeholder="Search dictations"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="clear-all" class="btn danger" type="button">Clear all</button>
+        </div>
+      </header>
+
+      <div id="list" class="entries"></div>
+
+      <p id="empty" class="empty-state" hidden></p>
+    </div>
+    <script type="module" src="history.js"></script>
+  </body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      /* Source art for the macOS app icon. Rendered at 1024×1024 by
+         scripts/make-icon.js, then downscaled into an .iconset.
+
+         Follows the Big Sur grid: the squircle occupies 824 of the 1024
+         canvas, leaving the margin macOS expects for its own shadow. */
+      html,
+      body {
+        margin: 0;
+        width: 1024px;
+        height: 1024px;
+        background: transparent;
+      }
+
+      .canvas {
+        width: 1024px;
+        height: 1024px;
+        display: grid;
+        place-items: center;
+      }
+
+      /* Paper tile rather than a coloured one: the mark carries the terracotta,
+         and putting it on its own orange ground flattens the whole icon. The
+         gradient is stronger than a flat cream so the tile still reads as a
+         raised surface once macOS shrinks it to 32px. */
+      .squircle {
+        width: 824px;
+        height: 824px;
+        /* 22.37% of the side — Apple's continuous-corner approximation. */
+        border-radius: 185px;
+        background: linear-gradient(168deg, #fffdfb 0%, #fdf8f3 46%, #f7eee4 100%);
+        display: grid;
+        place-items: center;
+        position: relative;
+        overflow: hidden;
+        /* Warm inner edge — a pure-white tile on a light Dock loses its
+           silhouette entirely. */
+        box-shadow:
+          inset 0 0 0 3px rgba(196, 80, 30, 0.09),
+          inset 0 8px 22px rgba(255, 255, 255, 0.9),
+          inset 0 -18px 44px rgba(150, 92, 52, 0.09);
+      }
+
+      /* Glass sheen across the upper third, as on most macOS icons. */
+      .squircle::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          170deg,
+          rgba(255, 255, 255, 0.75) 0%,
+          rgba(255, 255, 255, 0.24) 34%,
+          transparent 58%
+        );
+      }
+
+      /* Same mark as the floater orb and the onboarding welcome screen, in the
+         full cut — at icon sizes there is room for the lead-in and lead-out. */
+      .mark {
+        position: relative;
+        width: 600px;
+        height: auto;
+        filter: drop-shadow(0 6px 16px rgba(160, 70, 26, 0.18));
+      }
+    </style>
+  </head>
+  <body>
+    <div class="canvas">
+      <div class="squircle">
+        <svg class="mark" viewBox="0 0 834 302" fill="none">
+          <defs>
+            <linearGradient id="relay-mark" gradientUnits="userSpaceOnUse" x1="22" y1="0" x2="824" y2="0">
+              <stop offset="0" stop-color="#eb9c67" />
+              <stop offset="0.55" stop-color="#e07940" />
+              <stop offset="1" stop-color="#d24e20" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M22.5 189 H95 C132 189 132 114 169 114 C220 114 220 281 271 281 C328 281 328 21 385 21 C438 21 438 252 491 252 C536.5 252 536.5 163 582 163 H777"
+            stroke="url(#relay-mark)"
+            stroke-width="24"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <circle cx="777" cy="163" r="46.5" fill="url(#relay-mark)" />
+        </svg>
+      </div>
+    </div>
+  </body>
+</html>
