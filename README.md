@@ -4,7 +4,8 @@
 
 **Push-to-talk dictation for macOS. Words appear while you're still talking.**
 
-MIT licensed · no API key, no email, no card · runs on [PyAI Hear](https://docs.pyai.com/guides/streaming-stt)
+**[Download for macOS](https://relayflowai.netlify.app/)** · MIT licensed · no API key, no email, no card
+· runs on [PyAI Hear](https://docs.pyai.com/guides/streaming-stt)
 
 </div>
 
@@ -17,7 +18,35 @@ finished the thought.
 
 This is a free, open-source alternative to Wispr Flow (~$15/mo).
 
-## Five-minute setup
+## See it work
+
+<div align="center">
+
+<video src="https://raw.githubusercontent.com/anshuprabhat-saaslabs/Relay/main/docs/demo.mp4" controls muted playsinline width="820"></video>
+
+<sub>▶︎ <a href="https://raw.githubusercontent.com/anshuprabhat-saaslabs/Relay/main/docs/demo.mp4">Watch the demo</a> — dictating straight into a real app.</sub>
+
+</div>
+
+## Install
+
+Two ways in. Neither needs an API key.
+
+### 1. Download the app — no terminal required
+
+Grab the latest build from **[relayflowai.netlify.app](https://relayflowai.netlify.app/)**
+and follow the instructions there.
+
+The build is unsigned, so macOS will object the first time. The disk image ships an
+**`Install Relay.command`** — double-click it and it handles everything: installs to
+`/Applications`, clears the quarantine flag, and launches. If you drag the app across by
+hand instead, clear the flag yourself:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Relay.app
+```
+
+### 2. Run from source — five-minute setup
 
 ```bash
 git clone https://github.com/anshuprabhat-saaslabs/Relay.git
@@ -26,12 +55,12 @@ npm install
 npm start
 ```
 
-That's it. **No key to paste.** On first launch Relay mints its own PyAI sandbox key via
+Either way: **no key to paste.** On first launch Relay mints its own PyAI sandbox key via
 `POST /auth/signup` and stores it encrypted in the macOS keychain-backed store. Grant
 **Microphone** and **Accessibility** when asked, press <kbd>⌘</kbd><kbd>⇧</kbd><kbd>Space</kbd>,
 and talk.
 
-Prefer a packaged build? `npm run dist` produces `dist/Relay.dmg`.
+Building your own disk image: `npm run dist` produces `dist/Relay.dmg`.
 
 ## What it does
 
